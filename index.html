@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Interno Rayado</title>
-<meta name="description" content="Página de un campeonato interno de fútbol 5 con dos grupos de cuatro equipos. Muestra las tablas de posiciones, el fixture de la fase de grupos y el cuadro de la fase final con semifinales y finales de copa de oro, plata, bronce y cuchara de madera. Tiene un panel de administración con PIN para cargar resultados, que actualiza tablas y cruces solos.">
+<meta name="description" content="Página de un campeonato interno de fútbol 5 con dos grupos de tres equipos. Muestra las tablas de posiciones, el fixture de la fase de grupos, los planteles y las finales de copa de oro, plata y bronce. Tiene un panel de administración con PIN para cargar resultados, que actualiza tablas y cruces solos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ nav a[aria-current=true]{color:var(--ink);border-color:var(--acc)}
   <div class="wrap">
     <div>
       <h1>Interno <span>Rayado</span></h1>
-      <p>Fútbol 5 · 2 grupos · Cancha 1 y Cancha 2 · desde las 20:15</p>
+      <p>CTM Rugby · Fútbol 2026 · 2 grupos de 3 · Cancha 1 y Cancha 2 · desde las 20:15</p>
     </div>
     <button id="adminBtn" type="button">Admin</button>
   </div>
@@ -50,7 +50,8 @@ nav a[aria-current=true]{color:var(--ink);border-color:var(--acc)}
 <nav><div class="wrap">
   <a href="#tablas" data-v="tablas">Tablas</a>
   <a href="#grupos" data-v="grupos">Partidos de grupo</a>
-  <a href="#final" data-v="final">Fase final</a>
+  <a href="#final" data-v="final">Finales</a>
+  <a href="#equipos" data-v="equipos">Equipos</a>
   <a href="#reglas" data-v="reglas">Reglas</a>
   <a href="#admin" data-v="admin" id="navAdmin" hidden>Panel admin</a>
 </div></nav>
@@ -76,7 +77,7 @@ tr.gold td.pos{color:var(--acc)}
 <main class="wrap">
 <section class="view" id="v-tablas">
   <div class="grid2" id="tablas"></div>
-  <p class="legend">PTS puntos · PJ jugados · G ganados en los 10 min · GP ganados por penales · P perdidos · GF goles a favor · GC goles en contra · DG diferencia de goles. Los 2 primeros de cada grupo van a la Copa de Oro y Plata; 3.º y 4.º a la Copa de Bronce y la Cuchara de Madera.</p>
+  <p class="legend">PTS puntos · PJ jugados · G ganados en los 15 min · GO ganados por gol de oro · P perdidos · GF goles a favor · GC goles en contra · DG diferencia de goles. El gol de oro define el partido pero no suma en GF ni GC. Los 1.º de cada grupo juegan la Copa de Oro, los 2.º la Copa de Plata y los 3.º la Copa de Bronce.</p>
 </section>
 
 <style>
@@ -106,10 +107,21 @@ tr.gold td.pos{color:var(--acc)}
 </style>
 <section class="view" id="v-final">
   <p class="state" id="koState"></p>
-  <h2>Semifinales</h2>
-  <div class="bracket" id="semis"></div>
-  <h2>Finales</h2>
+  <h2>Finales · Cancha 1 · 2 tiempos de 10</h2>
   <div class="bracket" id="finales"></div>
+</section>
+
+<style>
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-bottom:30px}
+.roster h3{background:var(--blk);color:#fff;font-size:22px;padding:10px 12px;text-align:center}
+.roster ul{list-style:none;margin:0;padding:0}
+.roster li{padding:9px 12px;text-align:center;background:var(--row)}
+.roster li:nth-child(even){background:var(--row2)}
+.roster li b{color:var(--acc);font-size:13px;margin-left:4px}
+#v-equipos h2{font-size:34px;margin-bottom:12px}
+</style>
+<section class="view" id="v-equipos">
+  <div id="equipos"></div>
 </section>
 
 <style>
@@ -120,12 +132,12 @@ tr.gold td.pos{color:var(--acc)}
 <section class="view" id="v-reglas">
   <h2>Reglas</h2>
   <ul>
-    <li><b>Equipos:</b> 5 en cancha + 2 suplentes. Un equipo por partido juega con chaleco.</li>
-    <li><b>Duración:</b> 10 minutos corridos.</li>
+    <li><b>Equipos:</b> 5 en cancha. El equipo que gana el sorteo juega con chaleco, pero elige sacar o cancha.</li>
+    <li><b>Duración:</b> fase de grupos, 15 minutos corridos. Finales, 2 tiempos de 10.</li>
     <li><b>Puntualidad:</b> el equipo que no esté a la hora pierde el partido.</li>
-    <li><b>Empate:</b> se define con 3 penales por equipo, y al menos 1 lo patea un M19 o M17. Si siguen iguales, se patea de a 1, y pierde el primero que erre si el otro convierte.</li>
-    <li><b>Puntos:</b> ganar en los 10 min = 3, ganar por penales = 2, perder = 0.</li>
-    <li><b>Igualdad en la tabla:</b> diferencia de goles, después goles a favor, después el partido entre ellos, después más victorias en los 10 min y, si sigue igual, sorteo.</li>
+    <li><b>Empate:</b> se define con gol de oro.</li>
+    <li><b>Puntos:</b> ganar en los 15 min = 3, ganar por gol de oro = 2, perder = 0.</li>
+    <li><b>Igualdad en la tabla:</b> diferencia de goles, después goles a favor, después el partido entre ellos, después más victorias en los 15 min y, si sigue igual, sorteo.</li>
   </ul>
 </section>
 
@@ -141,7 +153,8 @@ input{width:100%;font-size:16px;min-height:44px;padding:6px 10px;border:2px soli
 .row input{text-align:center;padding:6px 2px}
 .row .pen{grid-column:1/-1;display:none;grid-template-columns:minmax(0,1fr) 64px 20px 64px minmax(0,1fr);gap:6px;align-items:center}
 .row .pen.on{display:grid}
-.row .pen span:first-child{text-align:right;font-size:14px;color:var(--mute)}
+.row .pen span{text-align:right;font-size:14px;color:var(--mute)}
+.row .pen select{grid-column:2/-1;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .row .act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row .msg{font-size:14px;color:var(--acc)}
 .row.saved{outline:2px solid #2a9d3a}
@@ -157,7 +170,7 @@ input{width:100%;font-size:16px;min-height:44px;padding:6px 10px;border:2px soli
   <h2>Resultados · fase de grupos</h2>
   <div class="grid2" id="admGroups"></div>
   <h2>Resultados · fase final</h2>
-  <p class="state">Los cruces aparecen solos cuando terminan todos los partidos de grupo. Si el partido termina empatado, cargá los penales.</p>
+  <p class="state">Las finales se completan solas cuando terminan todos los partidos de grupo. Si un partido termina empatado, elegí quién hizo el gol de oro.</p>
   <div class="grid2" id="admKO"></div>
   <h2>Herramientas</h2>
   <div class="tools">
@@ -195,20 +208,18 @@ input{width:100%;font-size:16px;min-height:44px;padding:6px 10px;border:2px soli
 {
 const PIN_HASH='a80fa91d5d26d02cf702f84f0bfa6caf12bca0d6a1daa5ea342ad9e28e9cd6b9';
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const TIMES=['20:15','20:25','20:35','20:45','20:55','21:05'];
-const PAIRS=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]];
+const TIMES=['20:15','20:30','20:45'];
+const PAIRS={A:[[1,2],[0,1],[0,2]],B:[[2,1],[0,2],[0,1]]};
 const G={A:{cancha:'Cancha 1'},B:{cancha:'Cancha 2'}};
-const SEMIS=[
- {id:'s1',name:'Semifinal 1',when:'21:20 · Cancha 1',src:[['A',1],['B',2]]},
- {id:'s2',name:'Semifinal 2',when:'21:30 · Cancha 1',src:[['B',1],['A',2]]},
- {id:'s3',name:'Semifinal 3',when:'21:20 · Cancha 2',src:[['A',3],['B',4]]},
- {id:'s4',name:'Semifinal 4',when:'21:30 · Cancha 2',src:[['B',3],['A',4]]}];
+const ROSTER={A:[['Fede Madrid','Juancito','Pancho','Zalo','Lauta'],['Dibe','Vicente','Papo','Pali','Sherman'],['Mandor','Dylan','Perro','Jorge','Camilo']],
+ B:[['Pasión','Seba Los Santos','Rivera','Zubi','Felipe'],['JP','Zalito','Tomas','Juanpe','Moco'],['Luko','Joaco','Juan SK','Salva','Atún']]};
+const SEMIS=[];
 const FINALS=[
- {id:'oro',cup:'oro',name:'Final Copa de Oro',when:'22:00 · Cancha 1',src:[['W','s1'],['W','s2']]},
- {id:'plata',cup:'plata',name:'Final Copa de Plata',when:'21:50 · Cancha 1',src:[['L','s1'],['L','s2']]},
- {id:'bronce',cup:'bronce',name:'Final Copa de Bronce',when:'21:40 · Cancha 1',src:[['W','s3'],['W','s4']]},
- {id:'cuchara',cup:'cuchara',name:'Final Cuchara de Madera',when:'21:40 · Cancha 2',src:[['L','s3'],['L','s4']]}];
-const blank=()=>({teams:{A:['Equipo A1','Equipo A2','Equipo A3','Equipo A4'],B:['Equipo B1','Equipo B2','Equipo B3','Equipo B4']},g:{},ko:{},draw:{}});
+ {id:'bronce',cup:'bronce',name:'Copa de Bronce',when:'21:10 · Cancha 1',src:[['A',3],['B',3]]},
+ {id:'plata',cup:'plata',name:'Copa de Plata',when:'21:30 · Cancha 1',src:[['A',2],['B',2]]},
+ {id:'oro',cup:'oro',name:'Copa de Oro',when:'21:50 · Cancha 1',src:[['A',1],['B',1]]}];
+const blank=()=>({teams:{A:["Real Madridn't",'Los Sin Collar','Mandarola United'],B:['Pasión FC','Rottweiler FC','Capurrock']},g:{},ko:{},draw:{}});
+const fresh=d=>d&&d.teams&&d.teams.A&&d.teams.A.length===3&&d.teams.B&&d.teams.B.length===3;
 let S=blank(),db=null,ref=null,loaded=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -221,10 +232,10 @@ function outcome(r){
   if(r.ph==null||r.pa==null||r.ph===r.pa)return null;
   return{w:r.ph>r.pa?0:1,pen:true};
 }
-function gm(g){return PAIRS.map((p,i)=>({id:g+i,g,time:TIMES[i],t:[g+(p[0]+1),g+(p[1]+1)],r:S.g[g+i]}))}
+function gm(g){return PAIRS[g].map((p,i)=>({id:g+i,g,time:TIMES[i],t:[g+(p[0]+1),g+(p[1]+1)],r:S.g[g+i]}))}
 function table(g){
   const ms=gm(g),st={};
-  for(let i=1;i<=4;i++)st[g+i]={id:g+i,pj:0,w:0,wp:0,l:0,gf:0,gc:0,pts:0};
+  for(let i=1;i<=3;i++)st[g+i]={id:g+i,pj:0,w:0,wp:0,l:0,gf:0,gc:0,pts:0};
   for(const m of ms){const o=outcome(m.r);if(!o)continue;
     const [x,y]=m.t,sx=st[x],sy=st[y];sx.pj++;sy.pj++;
     sx.gf+=m.r.h;sx.gc+=m.r.a;sy.gf+=m.r.a;sy.gc+=m.r.h;
@@ -256,18 +267,18 @@ function koMatch(d){return{...d,t:d.src.map(resolve),r:S.ko[d.id]}}
 
 function score(r,o){
   if(!o)return'';
-  let s=r.h+' - '+r.a;if(o.pen)s+='<small>pen. '+r.ph+'-'+r.pa+'</small>';return s}
+  let s=r.h+' - '+r.a;if(o.pen)s+='<small>gol de oro</small>';return s}
 function matchHTML(m,labels){
   const o=outcome(m.r);
   const t=i=>{const n=m.t[i]?tname(m.t[i]):labels?.[i];const ph=!m.t[i];
-    const win=o&&o.w===i;return`<div class="t ${i?'r':''} ${win?'win':''} ${ph?'ph':''}">${i&&win&&o.pen?'<span class="tag">pen.</span>':''}${esc(n)}${!i&&win&&o.pen?'<span class="tag">pen.</span>':''}</div>`};
+    const win=o&&o.w===i;return`<div class="t ${i?'r':''} ${win?'win':''} ${ph?'ph':''}">${i&&win&&o.pen?'<span class="tag">oro</span>':''}${esc(n)}${!i&&win&&o.pen?'<span class="tag">oro</span>':''}</div>`};
   return`<div class="match">${t(0)}<div class="mid ${o?'done':''}">${o?score(m.r,o):esc(m.time||'vs')}${o&&m.time?'<small>'+esc(m.time)+'</small>':''}</div>${t(1)}</div>`;
 }
 
 function renderTablas(){
   $('tablas').innerHTML=['A','B'].map(g=>{const t=table(g);
     return`<div class="card"><h2>Grupo ${g}<small>${G[g].cancha}${t.done?' · terminado':''}</small></h2>
-    <div class="scroll"><table><thead><tr><th>#</th><th>Equipo</th><th>PTS</th><th>PJ</th><th>G</th><th>GP</th><th>P</th><th>GF</th><th>GC</th><th>DG</th></tr></thead><tbody>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Equipo</th><th>PTS</th><th>PJ</th><th>G</th><th>GO</th><th>P</th><th>GF</th><th>GC</th><th>DG</th></tr></thead><tbody>
     ${t.rows.map((s,i)=>`<tr class="${i<2?'gold':''}"><td class="pos">${i+1}</td><td class="tm">${esc(tname(s.id))}</td><td class="pts">${s.pts}</td><td>${s.pj}</td><td>${s.w}</td><td>${s.wp}</td><td>${s.l}</td><td>${s.gf}</td><td>${s.gc}</td><td>${s.dg>0?'+':''}${s.dg}</td></tr>`).join('')}
     </tbody></table></div>${t.tied?'<p class="state">Hay equipos igualados en todos los criterios: se define por sorteo.</p>':''}</div>`}).join('');
 }
@@ -279,8 +290,7 @@ function koCard(d,cls){const m=koMatch(d),o=outcome(m.r);
   return`<div class="ko ${cls?'cup '+cls:''}"><h3>${d.name}</h3><div class="when">${d.when}</div>${matchHTML({...m,time:''},d.src.map(srcLabel))}${champ}</div>`}
 function renderFinal(){
   const done=table('A').done&&table('B').done;
-  $('koState').textContent=done?'Fase de grupos terminada: cruces definidos.':'Los cruces se completan cuando termine la fase de grupos.';
-  $('semis').innerHTML=SEMIS.map(d=>koCard(d)).join('');
+  $('koState').textContent=done?'Fase de grupos terminada: finales definidas.':'Las finales se completan cuando termine la fase de grupos.';
   $('finales').innerHTML=FINALS.map(d=>koCard(d,d.cup)).join('');
 }
 
@@ -297,15 +307,18 @@ function rowHTML(id,m,kind,label){
   return`<div class="row ${ready?'':'off'}" data-id="${id}" data-k="${kind}">
   <div class="meta">${esc(m.meta)}</div>
   <div class="n r">${nm(0)}</div><input type="number" min="0" inputmode="numeric" aria-label="Goles ${nm(0)}" data-f="h" value="${v(r.h)}" ${ready?'':'disabled'}><div class="vs">-</div><input type="number" min="0" inputmode="numeric" aria-label="Goles ${nm(1)}" data-f="a" value="${v(r.a)}" ${ready?'':'disabled'}><div class="n">${nm(1)}</div>
-  <div class="pen ${tie?'on':''}"><span>Penales</span><input type="number" min="0" inputmode="numeric" aria-label="Penales ${nm(0)}" data-f="ph" value="${v(r.ph)}"><div class="vs">-</div><input type="number" min="0" inputmode="numeric" aria-label="Penales ${nm(1)}" data-f="pa" value="${v(r.pa)}"><span></span></div>
+  <div class="pen ${tie?'on':''}"><span>Gol de oro</span><select data-f="go" aria-label="Quién hizo el gol de oro"><option value="">Elegí equipo</option><option value="0" ${r.ph===1?'selected':''}>${nm(0)}</option><option value="1" ${r.pa===1?'selected':''}>${nm(1)}</option></select></div>
   <div class="act">${ready?'<button type="button" data-a="save">Guardar</button><button type="button" class="ghost" data-a="clear">Borrar</button>':'<span class="state">Esperando cruce</span>'}<span class="msg"></span></div></div>`}
 function renderAdmin(){
-  if(document.activeElement&&$('v-admin').contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+  if(document.activeElement&&$('v-admin').contains(document.activeElement)&&['INPUT','SELECT'].includes(document.activeElement.tagName))return;
   renderNames();
   $('admGroups').innerHTML=['A','B'].map(g=>`<div><h3>Grupo ${g}</h3>${gm(g).map(m=>rowHTML(m.id,{...m,meta:m.time+' · '+G[g].cancha},'g',[])).join('')}</div>`).join('');
-  $('admKO').innerHTML=[['Semifinales',SEMIS],['Finales',FINALS]].map(([h,L])=>`<div><h3>${h}</h3>${L.map(d=>{const m=koMatch(d);return rowHTML(d.id,{...m,meta:d.name+' · '+d.when},'ko',d.src.map(srcLabel))}).join('')}</div>`).join('');
+  $('admKO').innerHTML=[['Finales',FINALS]].map(([h,L])=>`<div><h3>${h}</h3>${L.map(d=>{const m=koMatch(d);return rowHTML(d.id,{...m,meta:d.name+' · '+d.when},'ko',d.src.map(srcLabel))}).join('')}</div>`).join('');
 }
-function renderAll(){renderTablas();renderGrupos();renderFinal();if(isAdmin)renderAdmin()}
+function renderEquipos(){
+  $('equipos').innerHTML=['A','B'].map(g=>`<h2>Grupo ${g}</h2><div class="roster">${ROSTER[g].map((pl,i)=>`<div><h3>${esc(tname(g+(i+1)))}</h3><ul>${pl.map((p,j)=>`<li>${esc(p)}${j?'':'<b>(C)</b>'}</li>`).join('')}</ul></div>`).join('')}</div>`).join('');
+}
+function renderAll(){renderTablas();renderGrupos();renderFinal();renderEquipos();if(isAdmin)renderAdmin()}
 
 async function save(){
   renderAll();
@@ -315,7 +328,7 @@ async function save(){
 }
 function banner(t){const b=$('banner');b.textContent=t;b.style.display=t?'block':'none'}
 
-$('v-admin').addEventListener('input',e=>{const row=e.target.closest('.row');if(!row)return;
+$('v-admin').addEventListener('input',e=>{const row=e.target.closest('.row');if(!row||e.target.tagName==='SELECT')return;
   const h=row.querySelector('[data-f=h]').value,a=row.querySelector('[data-f=a]').value;
   row.querySelector('.pen').classList.toggle('on',h!==''&&h===a);row.classList.remove('saved')});
 $('v-admin').addEventListener('click',async e=>{
@@ -326,8 +339,9 @@ $('v-admin').addEventListener('click',async e=>{
   const n=f=>{const v=row.querySelector(`[data-f=${f}]`).value;return v===''?null:Math.max(0,Math.floor(+v))};
   const r={h:n('h'),a:n('a'),ph:null,pa:null};
   if(r.h==null||r.a==null){msg.textContent='Completá los goles de los dos equipos.';return}
-  if(r.h===r.a){r.ph=n('ph');r.pa=n('pa');
-    if(r.ph==null||r.pa==null||r.ph===r.pa){msg.textContent='Empate: cargá los penales (no pueden quedar iguales).';return}}
+  if(r.h===r.a){const go=row.querySelector('[data-f=go]').value;
+    if(go===''){msg.textContent='Empate: elegí quién hizo el gol de oro.';return}
+    r.ph=go==='0'?1:0;r.pa=go==='1'?1:0}
   store[id]=r;document.activeElement.blur();
   if(await save()){const nr=document.querySelector(`.row[data-id="${id}"]`);nr&&nr.classList.add('saved')}
 });
@@ -354,7 +368,7 @@ $('pinForm').onsubmit=async e=>{e.preventDefault();
 /* routing */
 function route(){let v=(location.hash||'#tablas').slice(1);
   if(v==='admin'&&!isAdmin){v='tablas';$('adminBtn').click()}
-  if(!['tablas','grupos','final','reglas','admin'].includes(v))v='tablas';
+  if(!['tablas','grupos','final','equipos','reglas','admin'].includes(v))v='tablas';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v));
   if(v==='admin')renderAdmin()}
@@ -362,7 +376,7 @@ addEventListener('hashchange',route);
 $('navAdmin').hidden=!isAdmin;
 
 /* data */
-try{const l=localStorage.getItem('rayadoLocal');if(l)S={...blank(),...JSON.parse(l)}}catch(e){}
+try{const l=JSON.parse(localStorage.getItem('rayadoLocal'));if(fresh(l))S={...blank(),...l}}catch(e){}
 renderAll();route();
 const tm=setTimeout(()=>{if(!loaded){banner('No se pudieron cargar los resultados en vivo. Revisá la conexión y recargá.');loaded=true}},10000);
 (async()=>{
@@ -373,7 +387,7 @@ const tm=setTimeout(()=>{if(!loaded){banner('No se pudieron cargar los resultado
   ref.onSnapshot(snap=>{
     if(snap.metadata?.fromCache&&!snap.exists)return;
     clearTimeout(tm);loaded=true;banner('');
-    S=snap.exists?{...blank(),...snap.data()}:blank();
+    S=snap.exists&&fresh(snap.data())?{...blank(),...snap.data()}:blank();
     S={teams:{A:[...S.teams.A],B:[...S.teams.B]},g:{...S.g},ko:{...S.ko},draw:{...S.draw}};
     renderAll();
   },err=>{clearTimeout(tm);loaded=true;banner('No se pudieron cargar los resultados en vivo.')});
